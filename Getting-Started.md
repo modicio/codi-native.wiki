@@ -76,6 +76,6 @@ The last part of the code snippet is a for-comprehensions which basically execut
 _ <- new NamedElement().setup(registry, definitionVerifier)
 ```
 
-To understand the usage of BaseModels, please check the BaseModel class documentation in the ScalaDoc (referenced in the repository readme) or check the codi-insights project. There, this setup is performed in ``RegistryProvider.scala``.
+To understand the usage of BaseModels, please check the BaseModel class documentation in the ScalaDoc (referenced in the repository readme) or check the [codi-insights](https://github.com/modicio/codi-insights) project. There, this setup is performed in ``RegistryProvider.scala``.
 
 ## Usecases by Example
