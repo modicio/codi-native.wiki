@@ -15,6 +15,29 @@ As of right now, codi-native can only be build from sources.
 
 ## Basic Setup
 
-Some examples for initial model definitions are provided in our [example collection](https://github.com/modicio/codi-native/wiki/Example-Models)
+```scala
+//Here we use the default framework placeholder-verifiers which let everything pass
+val modelVerifier = new SimpleModelVerifier()
+val definitionVerifier = new SimpleDefinitionVerifier()
+
+//The TypeFactory which is later used to create new Fragments:
+val typeFactory = new TypeFactory(definitionVerifier, modelVerifier)
+
+//The InstanceFactory to instantiate Fragment-hierarchies:
+val instanceFactory = new InstanceFactory(definitionVerifier, modelVerifier)
+
+//Rules do now generate their own UUIDs:
+Rule.enableAutoID()
+
+//The registry instance represents the workspace of our runtime model.
+//Multiple registries can be used for parallel runtime models with different purposes.
+//Here, we use the SimpleMapRegistry which simulates persistence but stores only until application shutdown:
+val registry = new SimpleMapRegistry(typeFactory, instanceFactory))
+
+//We have to add the registry to our factories:
+typeFactory.setRegistry(registry)
+instanceFactory.setRegistry(registry)
+```
+Some examples for initial model definitions are provided in our [example collection](https://github.com/modicio/codi-native/wiki/Example-Models).
 
 ## Usecases by Example
