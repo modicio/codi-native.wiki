@@ -15,6 +15,8 @@ As of right now, codi-native can only be build from sources.
 
 ## Basic Setup
 
+Before codi-native workflows can be used, certain objects need to be initialised and prepared. In this context, the ``Registry`` plays the most central role because it represents a codi-native workspace. If ``SimpleMapRegistry`` is used (no true persistance) only one registry object must exist per workspace. It is recommended to store the setup state in a Singleton or static context to make it available during workflow execution.
+
 ```scala
 //Here we use the default framework placeholder-verifiers which let everything pass
 val modelVerifier = new SimpleModelVerifier()
@@ -39,7 +41,9 @@ typeFactory.setRegistry(registry)
 instanceFactory.setRegistry(registry)
 ```
 
-Some examples for initial model definitions are provided in our [example collection](https://github.com/modicio/codi-native/wiki/Example-Models).
+After the above setup, the model and instance store a re empty. In some cases, an intial model should be loaded on system start to leverage the modelling workload at runtime. The code below shows how such an initial model is loaded from a file. Some examples for initial model definitions are provided in our [example collection](https://github.com/modicio/codi-native/wiki/Example-Models).
+
+Note that his is an async operation. While you execute this function, no other model modifications must take place.
 
 ```scala
 def applyInitialModel(/*any arguments*/): Future[Unit] = {
@@ -65,9 +69,13 @@ def applyInitialModel(/*any arguments*/): Future[Unit] = {
 }
 ```
 
+The last part of the code snippet is a for-comprehensions which basically executes a block of async operations in linear order. One operation is to extend the registry whith the provided input model. However, this becomes a bit difficult if BaseModels are used. The snipped below shows a BaseModel initialisation which could also be added in the for block. Here, it must be taken care theat the order is correct. If the loaded model requires a certain BaseModel to exist, it must be loaded before. If for some reason (absolutely not recommended) a BaseModel is dependend on an initial dynamic model, the order must be changed.
+
 ```scala
 //(*1) Add a BaseModel as part of the initial setup
 _ <- new NamedElement().setup(registry, definitionVerifier)
 ```
+
+To understand the usage of BaseModels, please check the BaseModel class documentation in the ScalaDoc (referenced in the repository readme) or check the codi-insights project. There, this setup is performed in ``RegistryProvider.scala``.
 
 ## Usecases by Example
