@@ -1,3 +1,10 @@
+## General Notes
+
+> 📦 codi-native is developed in Scala and used as a direct JAR dependecy by other projects. The future roadmap is to make codi-native available as an SBT maven package. The compiled JAR is not explicetly tested with any Java environment, but usage may be possible.
+
+> 🚀 A further goal is to release codi-native in parallel as a direct port in other languages such as Java, Python and C#. If you are interested in creating such a port, feel free to contact the modicio team by creating an issue and we are going to provide support and repository access.
+
+
 ## Using codi-native in your Project
 
 As of right now, codi-native can only be build from sources. 
