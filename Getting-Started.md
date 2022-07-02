@@ -38,6 +38,36 @@ val registry = new SimpleMapRegistry(typeFactory, instanceFactory))
 typeFactory.setRegistry(registry)
 instanceFactory.setRegistry(registry)
 ```
+
 Some examples for initial model definitions are provided in our [example collection](https://github.com/modicio/codi-native/wiki/Example-Models).
+
+```scala
+def applyInitialModel(/*any arguments*/): Future[Unit] = {
+
+  //Load the initial model file and print its content to debug:
+  val source = Source.fromFile("resources/model_file.json")
+  val fileContents = source.getLines.mkString
+  println(fileContents)
+  source.close()
+
+  //Parse and transform the inital input to a model representation
+  //The model contents are added to the registry workspace automatically and are available later on
+  //The NativeInput... can be used as long as the model file matches our native_language specification
+  //Custom Transformator trait implementations are required otherwise
+  val initialInput: NativeInput = NativeInputParser.parse(fileContents)
+  val transformator: NativeInputTransformator = new NativeInputTransformator(registry, definitionVerifier, modelVerifier)
+
+  //Complete the async setup. See further doc to assure the right execution order!
+  for{
+    //... any other async setup operation (*1) 
+     _ <- transformator.extendModel(initialInput)
+  } yield Future.successful()
+}
+```
+
+```scala
+//(*1) Add a BaseModel as part of the initial setup
+_ <- new NamedElement().setup(registry, definitionVerifier)
+```
 
 ## Usecases by Example
