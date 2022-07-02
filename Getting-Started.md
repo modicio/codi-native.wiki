@@ -1,5 +1,11 @@
 ## Using codi-native in your Project
 
+As of right now, codi-native can only be build from sources. 
+
+**Directly use the compiled dist package** by going to the CI log of the repository [here](https://github.com/modicio/codi-native/actions). On this page, click on the top-most successful CI run. The ``dist`` package is provided as an artifact that can be downloaded as ZIP. The unpacked archive contains the current codi-native build as a JAR that can be used directly. Alternatively, the compiled .class files are available as well.
+
+**Compile codi-native yourself** by cloning this repository. You need SBT (Scala build system) and a recent JDK (we recommend OpenJDK 14+) installed and working on your system. In the toplevel directory where the build.sbt and README is located, execute ``sbt package``. Afterwards the build artifacts and the compiled JAR is located in the generated ``target/`` folder.
+
 ## Basic Setup
 
 ## Usecases by Example
