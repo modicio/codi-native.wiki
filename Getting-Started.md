@@ -15,4 +15,6 @@ As of right now, codi-native can only be build from sources.
 
 ## Basic Setup
 
+Some examples for initial model definitions are provided in our [example collection](https://github.com/modicio/codi-native/wiki/Example-Models)
+
 ## Usecases by Example
