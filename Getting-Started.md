@@ -5,6 +5,7 @@
 > 🚀 A further goal is to release codi-native in parallel as a direct port in other languages such as Java, Python and C#. If you are interested in creating such a port, feel free to contact the modicio team by creating an issue and we are going to provide support and repository access.
 
 
+
 ## Using codi-native in your Project
 
 As of right now, codi-native can only be build from sources. 
@@ -14,6 +15,8 @@ As of right now, codi-native can only be build from sources.
 **Compile codi-native yourself** by cloning this repository. You need SBT (Scala build system) and a recent JDK (we recommend OpenJDK 14+) installed and working on your system. In the toplevel directory where the build.sbt and README is located, execute ``sbt package``. Afterwards the build artifacts and the compiled JAR is located in the generated ``target/`` folder.
 
 ## Basic Setup
+
+**Most of the following functionality is documented as part of the [codi-native core package documentation](https://modicio.github.io/codi-native-docs/codi/core/index.html)**.
 
 Before codi-native workflows can be used, certain objects need to be initialised and prepared. In this context, the ``Registry`` plays the most central role because it represents a codi-native workspace. If ``SimpleMapRegistry`` is used (no true persistance) only one registry object must exist per workspace. It is recommended to store the setup state in a Singleton or static context to make it available during workflow execution.
 
@@ -81,6 +84,8 @@ To understand the usage of BaseModels, please check the BaseModel class document
 ## Usecases by Example
 
 > 💡 Note that most of the following calls are returning a Future. This means they are processed asynchronically. You must await the Future in your respective context or chain calls to the returning future. See the codi-insights example project for those code-snippets in context.
+
+**Most of the following functionality is documented as part of the [codi-native core package documentation](https://modicio.github.io/codi-native-docs/codi/core/index.html)**.
 
 ### Add Type-Fragment
 
@@ -181,4 +186,89 @@ registry.getType("Todo", Fragment.REFERENCE_IDENTITY) flatMap (typeOption => {
     println("Rule removed successfully")
   })
 })
+```
+
+### Instance Handling
+
+#### Add Instance
+
+Note that Instance operations also are mostly async. For example the newInstance can only be used after the async newInstance() call is finalised.
+
+```
+//Specify the Fragment-Name of the new Instance
+//The whole type-hierarchy will be instantiated
+//The Fragment must hold isTemplate=false
+val ofType = "Todo"
+
+instanceFactory.newInstance(ofType) map (instance => 
+  println("Instance created successfully))
+```
+
+#### Instance Operations
+
+A detailled documentation of all Instance operations can be found [here](https://modicio.github.io/codi-native-docs/codi/core/DeepInstance.html). Note that you can click on the method-cards in the ui-viewer.
+
+#### Edit Instance Attributes
+
+```scala
+val instanceId = "SomeInstanceID"
+val attributeName = "Title"
+val newValue = "Thesis"
+
+registry.get(instanceId) flatMap (instanceOption =>
+  instanceOption.get.unfold() map (deepInstance => {
+    deepInstance.assignDeepValue(attributeName, newValue)
+    deepInstance.commit
+    println("Attribute value updated")
+}))
+```
+
+#### Edit Instance Associations
+
+##### Add Association
+
+> 💡 In the following example, we expect to have only the instanceIDs of both instances to associate given a relation.
+
+```scala
+val aInstanceId = "InstanceIDofA"
+val bInstanceId = "InstanceIDofB"
+
+val associateAsType = "SomePolymorphTypeOfB"
+val relation = "SomeAssociationName"
+
+(for {
+    aInstanceOption <- registry.get(aInstanceId)
+    bInstanceOption <- registry.get(bInstanceId)
+    aInstance <- aInstanceOption.get.unfold()
+    bInstance <- bInstanceOption.get.unfold()
+  } yield (aInstance, bInstance)).map(res => {
+    val (aInstance, bInstance) = res
+    aInstance.associate(bInstance, associateAsType, relation)
+    aInstance.commit
+    println("Association added")
+  })
+})
+```
+
+If both instances are known and unfolded from the start, this can be quite simple instead:
+
+```scala
+val associateAsType = "SomePolymorphTypeOfB"
+val relation = "SomeAssociationName"
+
+aInstance.associate(bInstance, associateAsType, relation)
+aInstance.commit
+println("Association added")
+```
+
+##### Delete Association
+
+Here, we again expect the instanc  to be known and unfolded.
+
+```scala
+//associationId is fetched from aInstance beforehand
+
+aInstance.removeAssociation(associationId)
+aInstance.commit
+println("Association removed")
 ```
