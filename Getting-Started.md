@@ -107,12 +107,78 @@ Each operation can be performed by simple method calls using the framework.
 
 #### Add AttributeRule
 
-#### Remove AttributeRule
+```scala
+val attributeName = "Title"
+val datatype = "String"
+val nonEmpty = true
+
+//Here, we use not the constructor but a creator method instead:
+val newRule = AttributeRule.create(attributeName, datatype, nonEmpty)
+
+//Get the Fragment to edit from the registry
+registry.getType("Todo", Fragment.REFERENCE_IDENTITY) flatMap (typeOption =>
+
+  //Unfold the Fragment, not required if no special verification is applied
+  typeOption.get.unfold() map (typeHandle => {
+    //Actually add the new Rule
+    typeHandle.applyRule(newRule)
+    typeHandle.commit //optional in SimpleRegistry mode
+    println("Rule added successfully")
+}))
+```
 
 #### Add AssociationRule
 
-#### Remove AssociationRule
+```scala
+val linkName = "partOf"
+val targetName = "Project"
+val multiplicity = "*"
 
+//Here, we use not the constructor but a creator method instead:
+val newRule = AssociationRule.create(linkName, targetName, multiplicity)
+
+//Get the Fragment to edit from the registry
+registry.getType("Todo", Fragment.REFERENCE_IDENTITY) flatMap (typeOption =>
+
+  //Unfold the Fragment, not required if no special verification is applied
+  typeOption.get.unfold() map (typeHandle => {
+    typeHandle.applyRule(newRule)
+    typeHandle.commit //optional in SimpleRegistry mode
+    println("Rule added successfully")
+}))
+```
 #### Add ExtensionRule
 
-#### Remove ExtensionRule
+```scala
+val parentName = "Collectible"
+
+//Here, we use not the constructor but a creator method instead:
+val newRule = ExtensionRule.create(parentName, Fragment.REFERENCE_IDENTITY)
+
+//Get the Fragment to edit from the registry
+registry.getType("Todo", Fragment.REFERENCE_IDENTITY) flatMap (typeOption =>
+
+  //Unfold the Fragment, not required if no special verification is applied
+  typeOption.get.unfold() map (typeHandle => {
+    typeHandle.applyRule(newRule)
+    typeHandle.commit //optional in SimpleRegistry mode
+    println("Rule added successfully")
+}))
+```
+
+#### Remove Attribute/Association/ExtensionRule
+
+```scala
+val ruleId = someRule.id
+
+//Get the Fragment to edit from the registry
+registry.getType("Todo", Fragment.REFERENCE_IDENTITY) flatMap (typeOption => {
+
+  //Unfold the Fragment, not required if no special verification is applied
+  typeOption.get.unfold() map (typeHandle => {
+    typeHandle.removeRule(ruleId)
+    typeHandle.commit //optional in SimpleRegistry mode
+    println("Rule removed successfully")
+  })
+})
+```
