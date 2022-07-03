@@ -194,7 +194,7 @@ registry.getType("Todo", Fragment.REFERENCE_IDENTITY) flatMap (typeOption => {
 
 Note that Instance operations also are mostly async. For example the newInstance can only be used after the async newInstance() call is finalised.
 
-```
+```scala
 //Specify the Fragment-Name of the new Instance
 //The whole type-hierarchy will be instantiated
 //The Fragment must hold isTemplate=false
@@ -203,6 +203,22 @@ val ofType = "Todo"
 instanceFactory.newInstance(ofType) map (instance => 
   println("Instance created successfully))
 ```
+
+#### Get Instances
+
+As of right now, you can only access an Instance by its id as shown in the other examples or get all Instances of a certain Fragment via its name:
+
+```scala
+val typeName = "Todo"
+
+registry.getAll(typeName) map (deepInstances => {
+  println("Got a Seq of DeepInstances")
+}
+```
+
+> 🚑 Future versions should support filter operations to access Instances.
+
+However, the client could manage some kind of index with instanceIds in their custom implementation aside from the framework.
 
 #### Instance Operations
 
