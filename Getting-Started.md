@@ -80,4 +80,39 @@ To understand the usage of BaseModels, please check the BaseModel class document
 
 ## Usecases by Example
 
-🚑 TODO
+> 💡 Note that most of the following calls are returning a Future. This means they are processed asynchronically. You must await the Future in your respective context or chain calls to the returning future. See the codi-insights example project for those code-snippets in context.
+
+### Add Type-Fragment
+
+Adding a type i.e. a Fragment is done by using the TypeFactory and the
+newType() factory method. The returned Fragment must the be added to the registry and is
+persisted asynchronously.
+
+```scala
+val typeName = "Todo"
+val isTemplate = false
+
+val newType = typeFactory.newType(typeName, Fragment.REFERENCE_IDENTITY, isTemplate)
+
+registry.setType(newType) map (_ => println("New fragment added"))
+```
+
+### Edit Type-Fragment
+
+Editing a type with existing instances or editing a type without instances does not make a difference, because the types (Fragment-hierarchies) are owned by the instance and are transcendent in consequence. If a type is edited, always the reference identity of it is target for changes.
+If an instantiated type, which provides the same interface, is edited, an exception is thrown.
+Editing a type corresponds to editing a Fragment and can be divided in the operations: add attribute; remove attribute; add association; remove association; add extension; remove extension.
+
+Each operation can be performed by simple method calls using the framework.
+
+#### Add AttributeRule
+
+#### Remove AttributeRule
+
+#### Add AssociationRule
+
+#### Remove AssociationRule
+
+#### Add ExtensionRule
+
+#### Remove ExtensionRule
