@@ -27,6 +27,8 @@ class NamedElement extends BaseModel(
 
   override def getBehaviourRules: Set[BehaviourRule] = Set()
 
+  override def getConcreteValues: Set[ConcreteValue] = Set()
+
 }
 ```
 
