@@ -173,7 +173,7 @@ registry.getType("Todo", Fragment.REFERENCE_IDENTITY) flatMap (typeOption =>
 }))
 ```
 
-#### Remove Attribute/Association/ExtensionRule
+#### Remove Attribute/Association/ExtensionRule/ConcreteValue
 
 ```scala
 val ruleId = someRule.id
