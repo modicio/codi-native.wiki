@@ -44,7 +44,7 @@ typeFactory.setRegistry(registry)
 instanceFactory.setRegistry(registry)
 ```
 
-After the above setup, the model and instance store a re empty. In some cases, an intial model should be loaded on system start to leverage the modelling workload at runtime. The code below shows how such an initial model is loaded from a file. Some examples for initial model definitions are provided in our [example collection](https://github.com/modicio/codi-native/wiki/Example-Models).
+After the above setup, the model and instance store are empty (At least if no persistence-enabled Registry extension is used). In some cases, an intial model should be loaded on system start to leverage the modelling workload at runtime. The code below shows how such an initial model is loaded from a file. Some examples for initial model definitions are provided in our [example collection](https://github.com/modicio/codi-native/wiki/Example-Models).
 
 Note that his is an async operation. While you execute this function, no other model modifications must take place.
 
@@ -72,14 +72,14 @@ def applyInitialModel(/*any arguments*/): Future[Unit] = {
 }
 ```
 
-The last part of the code snippet is a for-comprehensions which basically executes a block of async operations in linear order. One operation is to extend the registry whith the provided input model. However, this becomes a bit difficult if BaseModels are used. The snipped below shows a BaseModel initialisation which could also be added in the for block. Here, it must be taken care theat the order is correct. If the loaded model requires a certain BaseModel to exist, it must be loaded before. If for some reason (absolutely not recommended) a BaseModel is dependend on an initial dynamic model, the order must be changed.
+The last part of the code snippet is a for-comprehension, which basically executes a block of async operations in linear order. One operation is to extend the registry whith the provided input model. However, this becomes a bit difficult if BaseModels are used. The snipped below shows a BaseModel initialisation which could also be added in the for block. Here, it must be taken care theat the order is correct. If the loaded model requires a certain BaseModel to exist, it must be loaded before. If for some reason (absolutely not recommended) a BaseModel is dependend on an initial dynamic model, the order must be changed.
 
 ```scala
 //(*1) Add a BaseModel as part of the initial setup
 _ <- new NamedElement().setup(registry, definitionVerifier)
 ```
 
-To understand the usage of BaseModels, please check the BaseModel class documentation in the ScalaDoc (referenced in the repository readme), the BaseModel wike [here](https://github.com/modicio/codi-native/wiki/BaseModel-Extensions) or check the [codi-insights](https://github.com/modicio/codi-insights) project. There, this setup is performed in ``RegistryProvider.scala``.
+To understand the usage of BaseModels, please check the BaseModel class documentation in the ScalaDoc (referenced in the repository readme), the BaseModel wiki [here](https://github.com/modicio/codi-native/wiki/BaseModel-Extensions) or check the [codi-insights](https://github.com/modicio/codi-insights) project. There, an extended setup is performed in [RegistryProvider.scala](https://github.com/modicio/codi-insights/blob/main/app/env/RegistryProvider.scala).
 
 ## Usecases by Example
 
@@ -218,7 +218,7 @@ registry.getAll(typeName) map (deepInstances => {
 
 > 🚑 Future versions should support filter operations to access Instances.
 
-However, the client could manage some kind of index with instanceIds in their custom implementation aside from the framework.
+However, the client could manage an index table with instanceIds in their custom implementation aside from the framework.
 
 #### Instance Operations
 
@@ -279,7 +279,7 @@ println("Association added")
 
 ##### Delete Association
 
-Here, we again expect the instanc  to be known and unfolded.
+Here, we again expect the instance to be known and unfolded.
 
 ```scala
 //associationId is fetched from aInstance beforehand
