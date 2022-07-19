@@ -65,6 +65,6 @@ If a singleton-instance was created that way, the method **hasSingletonRoot** re
 
 The singleton-instance created by our implementation fulfills our concept, but needs a client-dependent solution for the issue of variability. 
 
-Basically, if the model-element is changed after a singleton-instance was created, the singleton-instance remains unchanged and is thus outdated. In this case,  **updateSingletonRoot* can be called again to update the singleton. If the change however introduces a new DoF, the singleton-instance will be removed and links pointing to this instance will become invalid!
+Basically, if the model-element is changed after a singleton-instance was created, the singleton-instance remains unchanged and is thus outdated. In this case,  **updateSingletonRoot** can be called again to update the singleton. If the change however introduces a new DoF, the singleton-instance will be removed and links pointing to this instance will become invalid!
 
 To avoid this, we recommend clients to forbid changes of model-elements i.e. TypeHandles which return ``true`` for **hasSingleton** meaning, that singleton-instances depend on the model-element, also if such an instance was created for a child.
