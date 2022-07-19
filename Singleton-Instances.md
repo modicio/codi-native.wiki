@@ -1,5 +1,7 @@
 ## Singleton Instances (Model-Space)
 
+> Supported since release 0.1.2
+
 In concept, singleton-instance is a model-space clabject with no degrees of freedom which lives inside the instance-space. However, the separation of spaces ralised by our implementation does not allow for a model-element to be both type-reference and instance. In consequence, singleton-instance are realised as explicitely marked common user-space instances on allowed to exist once and only allowed to exist for model-elements with no degrees of freedom.
 
 If you have created a Fragment with no degrees of freedom, a singleton-instance does not exisit automatically, but you must trigger the creation once.
