@@ -87,6 +87,8 @@ To understand the usage of BaseModels, please check the BaseModel class document
 
 **Most of the following functionality is documented as part of the [codi-native core package documentation](https://modicio.github.io/codi-native-docs/codi/core/index.html)**.
 
+The usage of **ConcreteValues** and **Singleton-Instances** are documented on their separate respective wiki page.
+
 ### Add Type-Fragment
 
 Adding a type i.e. a Fragment is done by using the TypeFactory and the
