@@ -1,3 +1,60 @@
+## Car-Examle
+
+```json
+{
+  "model": [
+    {
+      "name": "#:Car",
+      "template": true,
+      "childOf": [],
+      "associations": [
+        ":producedBy:Manufacturer:1"
+      ],
+      "attributes": [
+        ":isElectric:BOOLEAN:true",
+        ":licensePlate:String:true"
+      ],
+      "values": []
+    },
+    {
+      "name": "#:Manufacturer",
+      "template": true,
+      "childOf": [],
+      "associations": [],
+      "attributes": [
+        ":location:String:true"
+      ],
+      "values": []
+    },
+    {
+      "name": "#:VW",
+      "template": false,
+      "childOf": [
+        ":#:Manufacturer"
+      ],
+      "associations": [],
+      "attributes": [],
+      "values": [
+        ":ATTRIBUTE:location(Germany:true)"
+      ]
+    },
+    {
+      "name": "#:Bully",
+      "template": false,
+      "childOf": [
+        ":#:Car"
+      ],
+      "associations": [],
+      "attributes": [],
+      "values": [
+        ":ATTRIBUTE:isElectric(false:true)",
+        ":LINK:producedBy($:VW:true)"
+      ]
+    }
+  ]
+}
+```
+
 ## Example Project Domain Model
 
 ```json
@@ -10,7 +67,8 @@
       "associations": [],
       "attributes": [
         ":Title:String:false"
-      ]
+      ],
+      "values": []
     },
     {
       "name": "#:ProjectItem",
@@ -21,7 +79,8 @@
       "associations": [
         ":partOf:Project:1"
       ],
-      "attributes": []
+      "attributes": [],
+      "values": []
     },
     {
       "name": "#:Project",
@@ -35,7 +94,8 @@
       "attributes": [
         ":Responsible:STRING:true",
         ":Deadline:DATETIME:false"
-      ]
+      ],
+      "values": []
     },
     {
       "name": "#:Todo",
@@ -47,7 +107,8 @@
       "attributes": [
         ":Content:STRING:false",
         ":State:BOOLEAN:false"
-      ]
+      ],
+      "values": []
     }
   ]
 }
@@ -69,7 +130,8 @@
         ":Title:String:false"
         ":Responsible:STRING:true",
         ":Deadline:DATETIME:false"
-      ]
+      ],
+      "values": []
     },
     {
       "name": "#:Todo",
@@ -82,7 +144,8 @@
         ":Title:String:false"
         ":Content:STRING:false",
         ":State:BOOLEAN:false"
-      ]
+      ],
+      "values": []
     }
   ]
 }
@@ -104,7 +167,8 @@ This model can be loaded as an inital setup. It contains Todos which are child o
       "associations": [
         ":partOf:Project:1"
       ],
-      "attributes": []
+      "attributes": [],
+      "values": []
     },
     {
       "name": "#:Project",
@@ -118,7 +182,8 @@ This model can be loaded as an inital setup. It contains Todos which are child o
       "attributes": [
         ":Responsible:STRING:true",
         ":Deadline:DATETIME:false"
-      ]
+      ],
+      "values": []
     },
     {
       "name": "#:Todo",
@@ -130,7 +195,8 @@ This model can be loaded as an inital setup. It contains Todos which are child o
       "attributes": [
         ":Content:STRING:false",
         ":State:BOOLEAN:false"
-      ]
+      ],
+      "values": []
     }
   ]
 }
